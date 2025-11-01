@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PREDIKSI VPN GACOR</title>
+<style>
+  :root{
+    --bg:#050510;
+    --panel:#071022;
+    --accent:#00ffcc;
+    --accent-2:#00a8ff;
+    --muted:#8899aa;
+    --card:#081225;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    background:linear-gradient(180deg,#02020a 0%,var(--bg) 100%);
+    color:var(--accent);
+    -webkit-font-smoothing:antialiased;
+  }
+  header{
+    text-align:center;
+    padding:18px 12px;
+    background:linear-gradient(90deg,var(--accent-2),var(--accent));
+    color:#001;
+    font-weight:800;
+    letter-spacing:1px;
+    font-size:1.2rem;
+  }
+  .wrap{max-width:1100px;margin:18px auto;padding:16px;}
+  .top{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .title{
+    font-size:1.05rem;color:var(--accent);
+  }
+  .box{
+    background:var(--card);
+    border:1px solid #00ffcc20;
+    padding:12px;
+    border-radius:10px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.6);
+  }
+
+  /* predict panel */
+  .predict-panel{
+    flex:1;
+    min-width:260px;
+    max-width:420px;
+    margin-left:auto;
+  }
+  .predict-panel h3{margin:0 0 8px 0;color:var(--accent-2);font-weight:700}
+  .field{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+  .field input[type="text"], .field select{
+    flex:1;padding:10px;border-radius:8px;border:1px solid #00ffcc33;
+    background:transparent;color:var(--accent);outline:none;font-size:0.95rem;
+  }
+  .predict-btn{
+    display:block;width:100%;
+    padding:10px;border-radius:8px;border:none;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    color:#001;font-weight:800;cursor:pointer;font-size:1rem;
+  }
+  .predict-result{
+    margin-top:10px;text-align:center;font-weight:700;font-size:1rem;padding:8px;border-radius:8px;
+    color:#001;background:linear-gradient(90deg,#00ff88,#00ffee10);
+  }
+
+  /* table */
+  .tbl-wrap{margin-top:16px;overflow:auto;border-radius:8px;border:1px solid #00ffcc10;}
+  table{
+    width:100%;border-collapse:collapse;min-width:920px;
+    font-size:13px;color:var(--accent);
+  }
+  thead th{
+    position:sticky;top:0;background:#00121a;color:var(--accent-2);padding:10px;border-bottom:1px solid #00ffcc22;
+    text-align:center;font-weight:700;
+  }
+  td{padding:8px;border-bottom:1px solid #002233;text-align:center}
+  tr:nth-child(even){background:#06121a}
+  .status-noob{background:#005500;color:#ccff66;font-weight:700;padding:6px;border-radius:6px}
+  .status-pro{background:#660000;color:#ffb2b2;font-weight:700;padding:6px;border-radius:6px}
+  .status-bot{background:#003366;color:#aee7ff;font-weight:700;padding:6px;border-radius:6px}
+
+  .density-sepi{background:#002233;color:#66e0ff;padding:6px;border-radius:6px}
+  .density-sedang{background:#223300;color:#cfe86a;padding:6px;border-radius:6px}
+  .density-rame{background:#553300;color:#ffdd88;padding:6px;border-radius:6px}
+
+  footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px;padding-bottom:28px}
+  @media (max-width:700px){
+    .top{flex-direction:column;align-items:stretch}
+    .predict-panel{max-width:none;margin-left:0}
+    table{font-size:12px}
+  }
+</style>
+</head>
+<body>
+<header>🔥 PREDIKSI VPN GACOR 🔥</header>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="box" style="flex:1;min-width:240px;">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <div style="min-width:120px">
+          <div style="font-size:13px;color:#9fe6d5">Waktu Lokal</div>
+          <div id="localTime" style="font-weight:700;font-size:15px;margin-top:4px;color:var(--accent)"></div>
+        </div>
+        <div style="min-width:160px">
+          <div style="font-size:13px;color:#9fe6d5">Server Terbaik (Rekom)</div>
+          <div id="rekomServer" style="font-weight:700;font-size:15px;margin-top:4px;color:var(--accent-2)">-</div>
+        </div>
+        <div style="min-width:160px">
+          <div style="font-size:13px;color:#9fe6d5">Terakhir Update</div>
+          <div id="lastUpd" style="font-weight:700;font-size:14px;margin-top:4px;color:var(--muted)">-</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="predict-panel box">
+      <h3>🔮 Prediksi Peluang Musuh Bot</h3>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:8px">Masukkan ID akun MLBB & pilih server untuk melihat estimasi (%)</div>
+
+      <div class="field">
+        <input id="inpId" type="text" placeholder="Masukkan ID akun MLBB (contoh: 123456789)" />
+      </div>
+      <div class="field">
+        <select id="inpServer"></select>
+      </div>
+      <button class="predict-btn" onclick="runPrediksi()">🔮 Prediksi Sekarang</button>
+      <div id="outPred" class="predict-result" style="display:none"></div>
+    </div>
+  </div>
+
+  <div style="height:12px"></div>
+
+  <div class="box">
+    <div style="font-weight:700;color:var(--accent-2);">📡 Daftar Server Dunia (Waktu real-time & Status)</div>
+    <div class="tbl-wrap" style="margin-top:10px">
+      <table id="serverTable" role="table" aria-label="Server list">
+        <thead>
+          <tr>
+            <th>No</th><th>Negara / Server</th><th>Zona Waktu</th><th>Jam Lokal</th><th>Status Musuh</th><th>Bot %</th><th>Kepadatan</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>© 2025 — PREDIKSI VPN GACOR • Data simulasi untuk referensi</footer>
+</div>
+
+<script>
+/* ------------- server list (lengkap) ------------- */
+const servers = [
+  ["Amerika Serikat (New York)","America/New_York"],
+  ["Amerika Serikat (Los Angeles)","America/Los_Angeles"],
+  ["Argentina","America/Argentina/Buenos_Aires"],
+  ["Australia (Sydney)","Australia/Sydney"],
+  ["Australia (Perth)","Australia/Perth"],
+  ["Austria","Europe/Vienna"],
+  ["Belgia","Europe/Brussels"],
+  ["Bahrain","Asia/Bahrain"],
+  ["Bulgaria","Europe/Sofia"],
+  ["Brazil","America/Sao_Paulo"],
+  ["Kamboja","Asia/Phnom_Penh"],
+  ["Kanada (Toronto)","America/Toronto"],
+  ["Kanada (Vancouver)","America/Vancouver"],
+  ["Cile","America/Santiago"],
+  ["Kolombia","America/Bogota"],
+  ["Ceko","Europe/Prague"],
+  ["Denmark","Europe/Copenhagen"],
+  ["Estonia","Europe/Tallinn"],
+  ["Finlandia","Europe/Helsinki"],
+  ["Prancis","Europe/Paris"],
+  ["Jerman","Europe/Berlin"],
+  ["Yunani","Europe/Athens"],
+  ["Hongkong","Asia/Hong_Kong"],
+  ["Hungaria","Europe/Budapest"],
+  ["India","Asia/Kolkata"],
+  ["Islandia","Atlantic/Reykjavik"],
+  ["Indonesia","Asia/Jakarta"],
+  ["Irak","Asia/Baghdad"],
+  ["Irlandia","Europe/Dublin"],
+  ["Israel","Asia/Jerusalem"],
+  ["Italia","Europe/Rome"],
+  ["Jepang","Asia/Tokyo"],
+  ["Kazakstan","Asia/Almaty"],
+  ["Latvia","Europe/Riga"],
+  ["Lituania","Europe/Vilnius"],
+  ["Malaysia","Asia/Kuala_Lumpur"],
+  ["Myanmar","Asia/Yangon"],
+  ["Meksiko","America/Mexico_City"],
+  ["Moldova","Europe/Chisinau"],
+  ["Nepal","Asia/Kathmandu"],
+  ["Belanda","Europe/Amsterdam"],
+  ["Norwegia","Europe/Oslo"],
+  ["Oman","Asia/Muscat"],
+  ["Pakistan","Asia/Karachi"],
+  ["Filipina","Asia/Manila"],
+  ["Polandia","Europe/Warsaw"],
+  ["Portugal","Europe/Lisbon"],
+  ["Spanyol","Europe/Madrid"],
+  ["Qatar","Asia/Qatar"],
+  ["Rumania","Europe/Bucharest"],
+  ["Rusia","Europe/Moscow"],
+  ["Arab Saudi","Asia/Riyadh"],
+  ["Serbia","Europe/Belgrade"],
+  ["Singapura","Asia/Singapore"],
+  ["Slovakia","Europe/Bratislava"],
+  ["Afrika Selatan","Africa/Johannesburg"],
+  ["Korea Selatan","Asia/Seoul"],
+  ["Swedia","Europe/Stockholm"],
+  ["Swiss","Europe/Zurich"],
+  ["Thailand","Asia/Bangkok"],
+  ["Turki","Europe/Istanbul"],
+  ["Ukraina","Europe/Kyiv"],
+  ["Uni Emirat Arab","Asia/Dubai"],
+  ["Inggris Raya","Europe/London"],
+  ["Vietnam","Asia/Ho_Chi_Minh"],
+  ["Bhutan","Asia/Thimphu"],
+  ["Sri Lanka","Asia/Colombo"],
+  ["Bangladesh","Asia/Dhaka"],
+  ["Laos","Asia/Vientiane"],
+  ["Cambodia","Asia/Phnom_Penh"]
+];
+
+/* populate server select and table rows */
+const sel = document.getElementById('inpServer');
+const tbody = document.querySelector('#serverTable tbody');
+servers.forEach((s,i)=>{
+  const opt = document.createElement('option');
+  opt.value = s[0];
+  opt.textContent = s[0];
+  sel.appendChild(opt);
+
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td>${i+1}</td>
+    <td>${s[0]}</td>
+    <td>${s[1]}</td>
+    <td class="timecell">-</td>
+    <td class="statuscell">-</td>
+    <td class="botcell">-</td>
+    <td class="denscell">-</td>
+  `;
+  tbody.appendChild(tr);
+});
+
+/* helper untuk random status & density (tetap deterministik per detik) */
+function getRandomStatus(hour, tzName){
+  // base by hour: malam=bot tinggi, siang=pro tinggi
+  let bot=0, padat=0;
+  if(hour>=0 && hour<6){ bot=85; padat=15; }
+  else if(hour>=6 && hour<12){ bot=60; padat=40; }
+  else if(hour>=12 && hour<18){ bot=30; padat=65; }
+  else { bot=15; padat=80; }
+
+  // server regional bias (bot-prone)
+  const botServers = ["Bangladesh","Cambodia","Laos","Myanmar","Pakistan","Bhutan"];
+  if(botServers.some(b=>tzName.toLowerCase().includes(b.toLowerCase()))) { bot += 20; padat -= 10; }
+
+  // ensure bounds
+  bot = Math.max(5, Math.min(95, bot + Math.floor(Math.random()*11 - 5)));
+  padat = Math.max(5, Math.min(95, padat + Math.floor(Math.random()*21 - 10)));
+  return {bot,padat};
+}
+
+function statusLabelByBot(botPct){
+  if(botPct>=80) return {txt:"BOT", cls:"status-bot"};
+  if(botPct>=50) return {txt:"NOOB", cls:"status-noob"};
+  return {txt:"PRO", cls:"status-pro"};
+}
+function densityLabel(p){
+  if(p<=30) return {txt:"Sepi", cls:"density-sepi"};
+  if(p<=60) return {txt:"Sedang", cls:"density-sedang"};
+  return {txt:"Rame", cls:"density-rame"};
+}
+
+/* update table each second */
+function updateAll(){
+  const now = new Date();
+  document.getElementById('localTime').textContent = now.toLocaleTimeString('id-ID');
+  document.getElementById('lastUpd').textContent = now.toLocaleString('id-ID');
+  // rekom sederhana: pilih 3 server dengan bot% tertinggi right now (simulasi)
+  const rekomList = [];
+
+  servers.forEach((s,i)=>{
+    const tz = s[1];
+    // get local hour for server
+    try{
+      const hourFormatter = new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',hour12:false});
+      const hr = parseInt(hourFormatter.format(now),10);
+      const {bot,padat} = getRandomStatus(hr, s[0]);
+      const row = tbody.children[i];
+      row.querySelector('.timecell').textContent = new Intl.DateTimeFormat('id-ID',{
+        timeZone: tz, hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false
+      }).format(now);
+
+      const st = statusLabelByBot(bot);
+      const den = densityLabel(padat);
+      const statusCell = row.querySelector('.statuscell');
+      statusCell.textContent = st.txt;
+      statusCell.className = 'statuscell '+st.cls;
+
+      const botCell = row.querySelector('.botcell');
+      botCell.textContent = bot + '%';
+
+      const densCell = row.querySelector('.denscell');
+      densCell.textContent = padatText(padat);
+      densCell.className = 'denscell '+den.cls;
+
+      rekomList.push({server:s[0],bot});
+    }catch(e){
+      // ignore tz errors
+    }
+  });
+
+  // sort rekomList by descending bot and pick top 3
+  rekomList.sort((a,b)=>b.bot-a.bot);
+  const top3 = rekomList.slice(0,3).map(x=>`${x.server} (${x.bot}%)`).join(' • ');
+  document.getElementById('rekomServer').textContent = top3 || '-';
+}
+
+/* format padat text helper */
+function padatText(p){ return p + '%'; }
+
+/* initial + interval */
+updateAll();
+setInterval(updateAll, 1000);
+
+/* ---------------- Prediksi logic ---------------- */
+function simpleHash(str){
+  let h=0;
+  for(let i=0;i<str.length;i++){ h = (h*31 + str.charCodeAt(i))|0; }
+  return Math.abs(h);
+}
+
+function prediksiScore(id, serverName){
+  // base by hour at server
+  const now = new Date();
+  let serverTz = servers.find(s=>s[0]===serverName);
+  let tz = serverTz ? serverTz[1] : 'Asia/Jakarta';
+  const hourFormatter = new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',hour12:false});
+  const hr = parseInt(hourFormatter.format(now),10);
+
+  let score = 0;
+  if(hr>=0 && hr<6) score += 40;
+  else if(hr>=6 && hr<12) score += 30;
+  else if(hr>=12 && hr<18) score += 15;
+  else score += 20;
+
+  const botServers = ["Bangladesh","Cambodia","Laos","Myanmar","Pakistan","Bhutan","Sri Lanka"];
+  if(botServers.some(b=>serverName.toLowerCase().includes(b.toLowerCase()))) score += 30;
+  if(serverName.toLowerCase().includes('indonesia')) score += 20;
+
+  // id hash variation
+  const h = simpleHash(id + Math.floor(Date.now() / (3*60*60*1000))); // 3-hour bucket
+  score += (h % 21); // 0-20
+
+  // clamp
+  score = Math.max(0, Math.min(100, score + (Math.floor(Math.random()*7)-3)));
+  return Math.round(score);
+}
+
+function runPrediksi(){
+  const id = document.getElementById('inpId').value.trim();
+  const server = document.getElementById('inpServer').value;
+  const out = document.getElementById('outPred');
+  if(!id){
+    out.style.display='block';
+    out.style.background='linear-gradient(90deg,#ffcc66,#ff6666)';
+    out.textContent = '⚠️ Masukkan ID akun terlebih dahulu!';
+    return;
+  }
+  const score = prediksiScore(id, server);
+  let label = 'Kecil', bg='linear-gradient(90deg,#ffcc66,#ff6666)';
+  if(score>=70){ label='Tinggi'; bg='linear-gradient(90deg,#88ffcc,#00ff88)'; }
+  else if(score>=40){ label='Sedang'; bg='linear-gradient(90deg,#ffd27a,#ffe47a)'; }
+  out.style.display='block';
+  out.style.background = bg;
+  out.innerHTML = `🎯 Peluang Musuh Bot di <b>${server}</b> : <b>${score}%</b> — <i>${label}</i><br>🕒 Jam sekarang: ${new Date().toLocaleTimeString('id-ID')}`;
+}
+
+/* small accessibility: allow enter key inside id input */
+document.getElementById('inpId').addEventListener('keydown', function(e){
+  if(e.key === 'Enter'){ runPrediksi(); }
+});
+</script>
+</body>
+</html>
